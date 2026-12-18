@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>e-Portfolio | Nur Aliya Najwa Bintu Sukri (A212086)</title>
+  <style>
+    :root {
+      --sdg-primary: #A21942;       /* SDG 8 Burgundy Red */
+      --sdg-primary-dark: #7A1130;
+      --sdg-accent: #D43B64;
+      --sdg-soft: #FCEEF2;
+      --bg-color: #F8F9FA;
+      --card-bg: #FFFFFF;
+      --text-main: #1F2937;
+      --text-muted: #4B5563;
+      --border-color: #E5E7EB;
+      --shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.65;
+    }
+
+    /* Sticky Navigation Bar */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: var(--sdg-primary);
+      color: #FFFFFF;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .nav-brand {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #FFFFFF;
+      text-decoration: none;
+      letter-spacing: 0.3px;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.1rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #FCEEF2;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: #FFFFFF;
+      text-decoration: underline;
+    }
+
+    /* Header / Hero Section */
+    header {
+      background: linear-gradient(135deg, var(--sdg-primary) 0%, var(--sdg-primary-dark) 100%);
+      color: #FFFFFF;
+      padding: 4rem 1.25rem 3.5rem;
+      text-align: center;
+    }
+
+    .header-inner {
+      max-width: 850px;
+      margin: 0 auto;
+    }
+
+    .sdg-badge {
+      display: inline-block;
+      background-color: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #FFFFFF;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      letter-spacing: 0.4px;
+    }
+
+    header h1 {
+      font-size: clamp(1.85rem, 4vw, 2.75rem);
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+      line-height: 1.2;
+    }
+
+    .subtitle {
+      font-size: 1.05rem;
+      color: #FCEEF2;
+      margin-bottom: 1.25rem;
+    }
+
+    .meta-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem 1.5rem;
+      font-size: 0.92rem;
+      margin-bottom: 1.5rem;
+      color: #FCEEF2;
+    }
+
+    .intro-box {
+      background-color: rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      text-align: left;
+      font-size: 0.98rem;
+      line-height: 1.7;
+    }
+
+    .intro-box strong {
+      color: #FFFFFF;
+    }
+
+    /* Main Content Sections */
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 3.5rem;
+    }
+
+    section {
+      margin-bottom: 3.5rem;
+      scroll-margin-top: 75px;
+    }
+
+    .section-title {
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: var(--sdg-primary);
+      margin-bottom: 0.35rem;
+      border-left: 5px solid var(--sdg-primary);
+      padding-left: 0.75rem;
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+      font-size: 0.96rem;
+    }
+
+    /* Cards Grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.09);
+    }
+
+    .card-tag {
+      display: inline-block;
+      align-self: flex-start;
+      background-color: var(--sdg-soft);
+      color: var(--sdg-primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      color: var(--text-main);
+    }
+
+    .card p {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+    }
+
+    /* Responsive YouTube Embed */
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+      height: 0;
+      overflow: hidden;
+      border-radius: 8px;
+      background-color: #111827;
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .video-placeholder {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #2D1B22 0%, #4A1C2C 100%);
+      color: #FFFFFF;
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.9rem;
+    }
+
+    .reflection-box {
+      background-color: var(--sdg-soft);
+      border-left: 3px solid var(--sdg-primary);
+      padding: 0.75rem 0.95rem;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-top: auto;
+      padding-top: 0.5rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.55rem 1.05rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--sdg-primary);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--sdg-primary-dark);
+    }
+
+    .btn-outline {
+      border: 1.5px solid var(--sdg-primary);
+      color: var(--sdg-primary);
+      background-color: transparent;
+    }
+
+    .btn-outline:hover {
+      background-color: var(--sdg-soft);
+    }
+
+    /* Reflection Section */
+    .content-panel {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      box-shadow: var(--shadow);
+    }
+
+    .content-panel p {
+      font-size: 0.98rem;
+      color: var(--text-main);
+      margin-bottom: 0.85rem;
+    }
+
+    .content-panel p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Skills Pills */
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      list-style: none;
+    }
+
+    .skill-pill {
+      background-color: var(--card-bg);
+      border: 1.5px solid var(--sdg-primary);
+      color: var(--sdg-primary);
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: 0 2px 6px rgba(162, 25, 66, 0.08);
+    }
+
+    /* Resources List */
+    .resources-list {
+      padding-left: 1.25rem;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .resources-list li {
+      margin-bottom: 0.5rem;
+    }
+
+    .resources-list strong {
+      color: var(--text-main);
+    }
+
+    /* Footer */
+    footer {
+      background-color: #1F2937;
+      color: #E5E7EB;
+      text-align: center;
+      padding: 1.75rem 1.25rem;
+      font-size: 0.9rem;
+    }
+
+    footer p {
+      margin-bottom: 0.25rem;
+    }
+
+    @media (max-width: 640px) {
+      .nav-container {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      header {
+        padding: 3rem 1rem 2.5rem;
+      }
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav aria-label="Primary Navigation">
+    <div class="nav-container">
+      <a href="#home" class="nav-brand">GrabKampus e-Portfolio</a>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#labs">Labs</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#reflection">Reflection</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#resources">Resources</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero / Home Section -->
+  <header id="home">
+    <div class="header-inner">
+      <span class="sdg-badge">SDG 8: Decent Work and Economic Growth</span>
+      <h1>Nur Aliya Najwa Bintu Sukri</h1>
+      <p class="subtitle">Mobile Programming Student e-Portfolio &bull; Universiti Kebangsaan Malaysia (UKM)</p>
+
+      <div class="meta-grid">
+        <span><strong>Matric No:</strong> A212086</span>
+        <span><strong>Programme:</strong> Bachelor of Computer Science (Software Technology) with Honours</span>
+        <span><strong>Instructor:</strong> Dr. Norizal</span>
+      </div>
+
+      <div class="intro-box">
+        <p>
+          Welcome to my Mobile Programming (TK2323/TM2213) e-Portfolio. Throughout this course, I progressed from building fundamental Android user interfaces with Jetpack Compose to developing <strong>GrabKampus</strong>, a full-featured campus gig-economy and student services application integrated with Room Database, Retrofit Web API, Firebase Cloud Firestore, and GPS location services.
+        </p>
+        <p style="margin-top: 0.65rem;">
+          <strong>SDG 8 Focus:</strong> This portfolio aligns with <em>SDG 8: Decent Work and Economic Growth</em>, because empowering university students with accessible part-time gigs, delivery jobs, and remote digital work fosters financial independence and inclusive economic opportunities within the campus community.
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Labs Section -->
+    <section id="labs">
+      <h2 class="section-title">Weekly Lab Demonstrations</h2>
+      <p class="section-subtitle">Hands-on progress from Lab 1 (UI Basics) through Lab 5 (Room Database Persistence).</p>
+
+      <div class="grid-2">
+        <!-- Lab 1 -->
+        <article class="card">
+          <span class="card-tag">Lab 1 &bull; UI</span>
+          <h3>Building the GrabKampus Home Screen</h3>
+          <p>Designed the initial campus super-app layout using Jetpack Compose rows, columns, cards, images, and clean visual hierarchy.</p>
+          <div class="video-wrapper">
+            <iframe
+              src="https://www.youtube.com/embed/oImSLSDHog4"
+              title="Lab 1 UI Demonstration by Nur Aliya Najwa (A212086)"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="reflection-box">
+            <strong>Reflection:</strong> In Lab 1, I learned how declarative UI in Jetpack Compose simplifies layout building compared to traditional XML. Structuring reusable composables like service icons and food cards helped me keep my code neat and readable.
+          </div>
+        </article>
+
+        <!-- Lab 2 -->
+        <article class="card">
+          <span class="card-tag">Lab 2 &bull; Interaction</span>
+          <h3>State Management &amp; User Interaction</h3>
+          <p>Added interactive search input, expandable food cards, and click listeners powered by Compose state.</p>
+          <div class="video-wrapper">
+            <iframe
+              src="https://www.youtube.com/embed/OZ7MNa7Wy_U"
+              title="Lab 2 Interaction Demonstration by Nur Aliya Najwa (A212086)"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="reflection-box">
+            <strong>Reflection:</strong> Lab 2 taught me how <code>remember</code> and <code>rememberSaveable</code> drive dynamic UI updates. Seeing cards smoothly expand with <code>animateContentSize()</code> made the app feel much more responsive and engaging.
+          </div>
+        </article>
+
+        <!-- Lab 3 -->
+        <article class="card">
+          <span class="card-tag">Lab 3 &bull; Material Design</span>
+          <h3>Theming with Material 3</h3>
+          <p>Applied consistent Material 3 color schemes, typography, shapes, and elevation across every screen component.</p>
+          <div class="video-wrapper">
+            <iframe
+              src="https://www.youtube.com/embed/owzNYfopxAE"
+              title="Lab 3 Material Design Demonstration by Nur Aliya Najwa (A212086)"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="reflection-box">
+            <strong>Reflection:</strong> Through Lab 3, I understood the importance of centralized theming in Material 3. Using semantic tokens like <code>primary</code>, <code>tertiary</code>, and <code>onSurfaceVariant</code> gave GrabKampus a cohesive and accessible brand identity.
+          </div>
+        </article>
+
+        <!-- Lab 4 -->
+        <article class="card">
+          <span class="card-tag">Lab 4 &bull; Navigation</span>
+          <h3>Multi-Screen Navigation &amp; ViewModel</h3>
+          <p>Connected Home, Booking, Summary, Food List, Menu, Cart, Activity, and Account screens using Navigation Compose.</p>
+          <div class="video-wrapper">
+            <iframe
+              src="https://www.youtube.com/embed/uI1pwNQS4LU"
+              title="Lab 4 Navigation Demonstration by Nur Aliya Najwa (A212086)"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="reflection-box">
+            <strong>Reflection:</strong> Lab 4 introduced me to unidirectional data flow and shared state via <code>ViewModel</code> and <code>StateFlow</code>. Managing route arguments cleanly between screens allowed the app to behave like a complete real-world product.
+          </div>
+        </article>
+
+        <!-- Lab 5 -->
+        <article class="card">
+          <span class="card-tag">Lab 5 &bull; Room Database</span>
+          <h3>Local Persistence with Room</h3>
+          <p>Implemented offline data storage using Room Database, Entities, DAOs, and Kotlin Coroutines/Flow so user activities persist across app restarts.</p>
+          <div class="video-wrapper">
+            <iframe
+              src="https://www.youtube.com/embed/TzuQa1-ZDLU"
+              title="Lab 5 Room Database Demonstration by Nur Aliya Najwa (A212086)"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="reflection-box">
+            <strong>Reflection:</strong> In Lab 5, I mastered local database persistence with Room and resolved real-world Gradle/KSP configuration issues under AGP 9.0+. Observing real-time updates from SQLite using <code>Flow</code> was a major milestone in my Android development journey.
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+      <h2 class="section-title">Capstone Projects</h2>
+      <p class="section-subtitle">Major applications combining navigation, local storage, APIs, hardware sensors, and cloud services.</p>
+
+      <div class="grid-2">
+        <!-- Project 1 -->
+        <article class="card">
+          <span class="card-tag">Project 1 &bull; Lab 4 + Working Features</span>
+          <h3>GrabKampus (Phase 1)</h3>
+          <p><strong>Problem Statement:</strong> University students often struggle to find affordable campus transport, food delivery, and flexible student services consolidated in a single accessible platform.</p>
+          <div class="video-wrapper">
+            <div class="video-placeholder">
+              <strong>Project 1 Demo &amp; Source</strong>
+              <p style="color:#FCEEF2; margin-top:0.4rem;">Video &amp; files are hosted on Google Drive. Upload to YouTube (Unlisted) and replace with an <code>&lt;iframe&gt;</code> embed URL if required.</p>
+            </div>
+          </div>
+          <div class="reflection-box">
+            <strong>Lessons Learned:</strong> Building Project 1 strengthened my ability to connect multiple Compose screens smoothly with a shared ViewModel. I also learned how to validate user input in booking forms and manage shopping cart calculations accurately.
+          </div>
+          <div class="btn-group">
+            <a href="https://drive.google.com/drive/folders/1FWM6v9j5P9qow_1UpK9uaWnoEEIt4PWa?usp=drive_link" target="_blank" rel="noopener noreferrer" class="btn btn-primary">View Project 1 Files (Drive)</a>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="card">
+          <span class="card-tag">Project 2 &bull; Room + API + GPS + Cloud</span>
+          <h3>GrabKampus (Phase 2 — SDG 8 Edition)</h3>
+          <p><strong>Problem Statement:</strong> Students seeking decent work and side income need live remote job opportunities, a real-time campus gig board, offline activity tracking, and accurate pickup location detection.</p>
+          <div class="video-wrapper">
+            <div class="video-placeholder">
+              <strong>Project 2 VSR Placeholder</strong>
+              <p style="color:#FCEEF2; margin-top:0.4rem;">Replace this block with your YouTube Unlisted embed <code>&lt;iframe&gt;</code> once uploaded.</p>
+            </div>
+          </div>
+          <div class="reflection-box">
+            <strong>Lessons Learned:</strong> Upgrading GrabKampus to Project 2 taught me how to integrate four core mobile technologies together: Room for offline persistence, Retrofit for live Remotive API jobs, Firebase Firestore for a real-time cloud gig board, and FusedLocationProviderClient for GPS detection. Debugging KSP and AGP 9.0+ compatibility also sharpened my practical troubleshooting skills.
+          </div>
+          <div class="btn-group">
+            <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary">View on GitHub (Add Repo Link)</a>
+            <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Project 2 VSR (Add YouTube Link)</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Reflection Section -->
+    <section id="reflection">
+      <h2 class="section-title">Reflection &amp; Learning Journey</h2>
+      <p class="section-subtitle">Growth from Lab 1 fundamentals to building a full-stack Android application.</p>
+      <div class="content-panel">
+        <p>
+          My journey from Lab 1 to Project 2 has been both challenging and deeply rewarding. At the beginning of the semester, I started by learning how to arrange basic Jetpack Compose layouts and style screens using Material 3. As the course progressed, I gained confidence in managing application state, implementing multi-screen navigation, and persisting data locally with Room Database.
+        </p>
+        <p>
+          Developing the final version of <strong>GrabKampus</strong> pushed me beyond static UI design into real-world mobile engineering—connecting to live REST APIs with Retrofit, syncing campus gigs in real time with Firebase Cloud Firestore, and accessing the device's GPS sensor. Most importantly, resolving Gradle, KSP, and runtime debugging challenges taught me patience and systematic problem-solving that I will carry into future software engineering projects.
+        </p>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+      <h2 class="section-title">Skills &amp; Tech Stack</h2>
+      <p class="section-subtitle">Core tools, frameworks, and APIs used throughout this course.</p>
+      <ul class="skills-list">
+        <li class="skill-pill">Kotlin</li>
+        <li class="skill-pill">Jetpack Compose</li>
+        <li class="skill-pill">Material Design 3</li>
+        <li class="skill-pill">Navigation Compose</li>
+        <li class="skill-pill">MVVM &amp; StateFlow</li>
+        <li class="skill-pill">Room Database (SQLite)</li>
+        <li class="skill-pill">KSP (Kotlin Symbol Processing)</li>
+        <li class="skill-pill">Retrofit &amp; Gson</li>
+        <li class="skill-pill">Firebase Cloud Firestore</li>
+        <li class="skill-pill">FusedLocationProviderClient (GPS)</li>
+        <li class="skill-pill">Android Studio &amp; Gradle</li>
+        <li class="skill-pill">Git &amp; GitHub Pages</li>
+      </ul>
+    </section>
+
+    <!-- Resources Section -->
+    <section id="resources">
+      <h2 class="section-title">Resources &amp; Acknowledgements</h2>
+      <p class="section-subtitle">APIs, libraries, documentation, and tools that supported this project.</p>
+      <div class="content-panel">
+        <ul class="resources-list">
+          <li><strong>Android Developers &amp; Jetpack Compose Docs:</strong> Official documentation for Material 3, Navigation Compose, ViewModel, and Room Database.</li>
+          <li><strong>Remotive Public API:</strong> Used via Retrofit to fetch live remote job listings (<code>https://remotive.com/api/remote-jobs</code>).</li>
+          <li><strong>Firebase Cloud Firestore:</strong> Used for real-time cloud storage and retrieval of UKM community gigs.</li>
+          <li><strong>Google Play Services Location:</strong> Used for detecting student GPS coordinates inside the booking screen.</li>
+          <li><strong>AI Assistance Acknowledgement:</strong> AI tools (Gemini) were used for debugging assistance (Gradle/KSP/AGP 9.0+ compatibility, Room configuration), code review, and drafting the responsive HTML structure of this e-Portfolio.</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p><strong>Nur Aliya Najwa Bintu Sukri</strong> &bull; Matric No: A212086</p>
+    <p>Bachelor of Computer Science (Software Technology) with Honours &bull; Universiti Kebangsaan Malaysia (UKM)</p>
+    <p style="margin-top:0.4rem; color:#9CA3AF;">&copy; 2026 &bull; Mobile Programming (TK2323/TM2213) e-Portfolio</p>
+  </footer>
+
+</body>
+</html>
