@@ -176,41 +176,42 @@
       font-size: 0.96rem;
     }
 
-    /* Labs Grid: 3 on top, 2 centered on bottom */
-    .labs-grid {
+    /* Labs & Projects Stacked Showcase Layout */
+    .showcase-list {
       display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 1.5rem;
-    }
-
-    .labs-grid .card {
-      flex: 1 1 310px;
-      max-width: 345px;
-    }
-
-    /* Projects Grid: 2 columns */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 1.5rem;
+      flex-direction: column;
+      gap: 2rem;
     }
 
     .card {
       background-color: var(--card-bg);
       border: 1px solid var(--border-color);
       border-radius: var(--radius);
-      padding: 1.35rem;
+      padding: 1.5rem;
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
-      gap: 0.85rem;
+      gap: 1.25rem;
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
     .card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.09);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Top Row: Info + Video */
+    .card-top {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .card-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
     }
 
     .card-tag {
@@ -227,24 +228,34 @@
     }
 
     .card h3 {
-      font-size: 1.2rem;
+      font-size: 1.35rem;
       color: var(--text-main);
     }
 
     .card p {
-      font-size: 0.94rem;
+      font-size: 0.95rem;
       color: var(--text-muted);
     }
 
     /* Responsive YouTube Embed */
+    .video-section-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 0.45rem;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
     .video-wrapper {
       position: relative;
       width: 100%;
       padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
       height: 0;
       overflow: hidden;
-      border-radius: 8px;
+      border-radius: 10px;
       background-color: #111827;
+      border: 1px solid var(--border-color);
     }
 
     .video-wrapper iframe {
@@ -254,6 +265,62 @@
       width: 100%;
       height: 100%;
       border: 0;
+    }
+
+    /* Bottom Row: 3 Screenshots Gallery */
+    .screenshots-section {
+      border-top: 1px solid var(--border-color);
+      padding-top: 1.15rem;
+    }
+
+    .screenshots-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--sdg-primary);
+      margin-bottom: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .screenshots-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    .screenshot-item {
+      background-color: #F9FAFB;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 0.65rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .screenshot-item:hover {
+      border-color: var(--sdg-primary);
+      transform: translateY(-2px);
+    }
+
+    .screenshot-item img {
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      max-height: 360px;
+      object-fit: cover;
+      object-position: top;
+      border-radius: 6px;
+      background-color: #E5E7EB;
+      cursor: zoom-in;
+      display: block;
+    }
+
+    .screenshot-caption {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      text-align: center;
+      line-height: 1.4;
     }
 
     .reflection-box {
@@ -269,8 +336,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 0.65rem;
-      margin-top: auto;
-      padding-top: 0.5rem;
+      margin-top: 0.25rem;
     }
 
     .btn {
@@ -355,6 +421,38 @@
       color: var(--text-main);
     }
 
+    /* Lightbox Modal for Zooming Screenshots */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: rgba(17, 24, 39, 0.9);
+      z-index: 2000;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      padding: 1.5rem;
+      cursor: zoom-out;
+    }
+
+    .lightbox.active {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 90%;
+      max-height: 82vh;
+      border-radius: 10px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .lightbox-caption {
+      color: #FFFFFF;
+      margin-top: 0.85rem;
+      font-size: 0.95rem;
+      text-align: center;
+    }
+
     /* Footer */
     footer {
       background-color: #1F2937;
@@ -368,7 +466,16 @@
       margin-bottom: 0.25rem;
     }
 
-    @media (max-width: 640px) {
+    @media (max-width: 820px) {
+      .card-top {
+        grid-template-columns: 1fr;
+      }
+      .screenshots-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 560px) {
       .nav-container {
         flex-direction: column;
         align-items: flex-start;
@@ -376,11 +483,11 @@
       header {
         padding: 3rem 1rem 2.5rem;
       }
-      .grid-2 {
+      .screenshots-grid {
         grid-template-columns: 1fr;
       }
-      .labs-grid .card {
-        max-width: 100%;
+      .screenshot-item img {
+        max-height: 440px;
       }
     }
   </style>
@@ -431,98 +538,225 @@
     <!-- Labs Section -->
     <section id="labs">
       <h2 class="section-title">Weekly Lab Demonstrations</h2>
-      <p class="section-subtitle">Hands-on progress from Lab 1 (UI Basics) through Lab 5 (Room Database Persistence).</p>
+      <p class="section-subtitle">Hands-on progress from Lab 1 (UI Basics) through Lab 5 (Room Database Persistence), complete with screenshots and video demos.</p>
 
-      <div class="labs-grid">
+      <div class="showcase-list">
+
         <!-- Lab 1 -->
         <article class="card">
-          <span class="card-tag">Lab 1 &bull; UI</span>
-          <h3>Building the GrabKampus Home Screen</h3>
-          <p>Designed the initial campus super-app layout using Jetpack Compose rows, columns, cards, images, and clean visual hierarchy.</p>
-          <div class="video-wrapper">
-            <iframe
-              src="https://www.youtube.com/embed/oImSLSDHog4"
-              title="Lab 1 UI Demonstration by Nur Aliya Najwa (A212086)"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowfullscreen>
-            </iframe>
+          <div class="card-top">
+            <div class="card-info">
+              <span class="card-tag">Lab 1 &bull; UI</span>
+              <h3>Building the GrabKampus Home Screen</h3>
+              <p>Designed the initial campus super-app layout using Jetpack Compose rows, columns, cards, images, and clean visual hierarchy.</p>
+              <div class="reflection-box">
+                <strong>What I learned:</strong> In Lab 1, I learned how declarative UI in Jetpack Compose simplifies layout building compared to traditional XML. Structuring reusable composables like service icons and food cards helped me keep my code neat and readable.
+              </div>
+            </div>
+            <div>
+              <div class="video-section-label">Video Screen Recording</div>
+              <div class="video-wrapper">
+                <iframe
+                  src="https://www.youtube.com/embed/oImSLSDHog4"
+                  title="Lab 1 UI Demonstration by Nur Aliya Najwa (A212086)"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen>
+                </iframe>
+              </div>
+            </div>
           </div>
-          <div class="reflection-box">
-            <strong>Reflection:</strong> In Lab 1, I learned how declarative UI in Jetpack Compose simplifies layout building compared to traditional XML. Structuring reusable composables like service icons and food cards helped me keep my code neat and readable.
+
+          <div class="screenshots-section">
+            <div class="screenshots-label">Screenshots (Click to enlarge)</div>
+            <div class="screenshots-grid">
+              <figure class="screenshot-item">
+                <img src="images/lab1-1.png" alt="Lab 1 Screenshot 1: GrabKampus Home Screen" loading="lazy" />
+                <figcaption class="screenshot-caption">Lab 1 — Home screen layout &amp; header</figcaption>
+              </figure>
+              <figure class="screenshot-item">
+                <img src="images/lab1-2.png" alt="Lab 1 Screenshot 2: Service Icons & Categories" loading="lazy" />
+                <figcaption class="screenshot-caption">Lab 1 — Campus service icons row</figcaption>
+              </figure>
+              <figure class="screenshot-item">
+                <img src="images/lab1-3.png" alt="Lab 1 Screenshot 3: Food Cards Section" loading="lazy" />
+                <figcaption class="screenshot-caption">Lab 1 — Reusable food recommendation cards</figcaption>
+              </figure>
+            </div>
           </div>
         </article>
 
         <!-- Lab 2 -->
         <article class="card">
-          <span class="card-tag">Lab 2 &bull; Interaction</span>
-          <h3>State Management &amp; User Interaction</h3>
-          <p>Added interactive search input, expandable food cards, and click listeners powered by Compose state.</p>
-          <div class="video-wrapper">
-            <iframe
-              src="https://www.youtube.com/embed/OZ7MNa7Wy_U"
-              title="Lab 2 Interaction Demonstration by Nur Aliya Najwa (A212086)"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowfullscreen>
-            </iframe>
+          <div class="card-top">
+            <div class="card-info">
+              <span class="card-tag">Lab 2 &bull; Interaction</span>
+              <h3>State Management &amp; User Interaction</h3>
+              <p>Added interactive search input, expandable food cards, and click listeners powered by Compose state.</p>
+              <div class="reflection-box">
+                <strong>What I learned:</strong> Lab 2 taught me how <code>remember</code> and <code>rememberSaveable</code> drive dynamic UI updates. Seeing cards smoothly expand with <code>animateContentSize()</code> made the app feel much more responsive and engaging.
+              </div>
+            </div>
+            <div>
+              <div class="video-section-label">Video Screen Recording</div>
+              <div class="video-wrapper">
+                <iframe
+                  src="https://www.youtube.com/embed/OZ7MNa7Wy_U"
+                  title="Lab 2 Interaction Demonstration by Nur Aliya Najwa (A212086)"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen>
+                </iframe>
+              </div>
+            </div>
           </div>
-          <div class="reflection-box">
-            <strong>Reflection:</strong> Lab 2 taught me how <code>remember</code> and <code>rememberSaveable</code> drive dynamic UI updates. Seeing cards smoothly expand with <code>animateContentSize()</code> made the app feel much more responsive and engaging.
+
+          <div class="screenshots-section">
+            <div class="screenshots-label">Screenshots (Click to enlarge)</div>
+            <div class="screenshots-grid">
+              <figure class="screenshot-item">
+                <img src="images/lab2-1.png" alt="Lab 2 Screenshot 1: Search Bar Input" loading="lazy" />
+                <figcaption class="screenshot-caption">Lab 2 — Interactive search input state</figcaption>
+              </figure>
+              <figure class="screenshot-item">
+                <img src="images/lab2-2.png" alt="Lab 2 Screenshot 2: Collapsed Card" loading="lazy" />
+                <figcaption class="screenshot-caption">Lab 2 — Food card before expansion</figcaption>
+              </figure>
+              <figure class="screenshot-item">
+                <img src="images/lab2-3.png" alt="Lab 2 Screenshot 3: Expanded Card" loading="lazy" />
+                <figcaption class="screenshot-caption">Lab 2 — Expanded card with details</figcaption>
+              </figure>
+            </div>
           </div>
         </article>
 
         <!-- Lab 3 -->
         <article class="card">
-          <span class="card-tag">Lab 3 &bull; Material Design</span>
-          <h3>Theming with Material 3</h3>
-          <p>Applied consistent Material 3 color schemes, typography, shapes, and elevation across every screen component.</p>
-          <div class="video-wrapper">
-            <iframe
-              src="https://www.youtube.com/embed/owzNYfopxAE"
-              title="Lab 3 Material Design Demonstration by Nur Aliya Najwa (A212086)"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowfullscreen>
-            </iframe>
+          <div class="card-top">
+            <div class="card-info">
+              <span class="card-tag">Lab 3 &bull; Material Design</span>
+              <h3>Theming with Material 3</h3>
+              <p>Applied consistent Material 3 color schemes, typography, shapes, and elevation across every screen component.</p>
+              <div class="reflection-box">
+                <strong>What I learned:</strong> Through Lab 3, I understood the importance of centralized theming in Material 3. Using semantic tokens like <code>primary</code>, <code>tertiary</code>, and <code>onSurfaceVariant</code> gave GrabKampus a cohesive and accessible brand identity.
+              </div>
+            </div>
+            <div>
+              <div class="video-section-label">Video Screen Recording</div>
+              <div class="video-wrapper">
+                <iframe
+                  src="https://www.youtube.com/embed/owzNYfopxAE"
+                  title="Lab 3 Material Design Demonstration by Nur Aliya Najwa (A212086)"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen>
+                </iframe>
+              </div>
+            </div>
           </div>
-          <div class="reflection-box">
-            <strong>Reflection:</strong> Through Lab 3, I understood the importance of centralized theming in Material 3. Using semantic tokens like <code>primary</code>, <code>tertiary</code>, and <code>onSurfaceVariant</code> gave GrabKampus a cohesive and accessible brand identity.
+
+          <div class="screenshots-section">
+            <div class="screenshots-label">Screenshots (Click to enlarge)</div>
+            <div class="screenshots-grid">
+              <figure class="screenshot-item">
+                <img src="images/lab3-1.png" alt="Lab 3 Screenshot 1: Material 3 Theme UI" loading="lazy" />
+                <figcaption class="screenshot-caption">Lab 3 — Material 3 color scheme applied</figcaption>
+              </figure>
+              <figure class="screenshot-item">
+                <img src="images/lab3-2.png" alt="Lab 3 Screenshot 2: Typography & Shapes" loading="lazy" />
+                <figcaption class="screenshot-caption">Lab 3 — Typography, shapes &amp; elevation</figcaption>
+              </figure>
+              <figure class="screenshot-item">
+                <img src="images/lab3-3.png" alt="Lab 3 Screenshot 3: Styled Components" loading="lazy" />
+                <figcaption class="screenshot-caption">Lab 3 — Consistent component styling</figcaption>
+              </figure>
+            </div>
           </div>
         </article>
 
         <!-- Lab 4 -->
         <article class="card">
-          <span class="card-tag">Lab 4 &bull; Navigation</span>
-          <h3>Multi-Screen Navigation &amp; ViewModel</h3>
-          <p>Connected Home, Booking, Summary, Food List, Menu, Cart, Activity, and Account screens using Navigation Compose.</p>
-          <div class="video-wrapper">
-            <iframe
-              src="https://www.youtube.com/embed/uI1pwNQS4LU"
-              title="Lab 4 Navigation Demonstration by Nur Aliya Najwa (A212086)"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowfullscreen>
-            </iframe>
+          <div class="card-top">
+            <div class="card-info">
+              <span class="card-tag">Lab 4 &bull; Navigation</span>
+              <h3>Multi-Screen Navigation &amp; ViewModel</h3>
+              <p>Connected Home, Booking, Summary, Food List, Menu, Cart, Activity, and Account screens using Navigation Compose.</p>
+              <div class="reflection-box">
+                <strong>What I learned:</strong> Lab 4 introduced me to unidirectional data flow and shared state via <code>ViewModel</code> and <code>StateFlow</code>. Managing route arguments cleanly between screens allowed the app to behave like a complete real-world product.
+              </div>
+            </div>
+            <div>
+              <div class="video-section-label">Video Screen Recording</div>
+              <div class="video-wrapper">
+                <iframe
+                  src="https://www.youtube.com/embed/uI1pwNQS4LU"
+                  title="Lab 4 Navigation Demonstration by Nur Aliya Najwa (A212086)"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen>
+                </iframe>
+              </div>
+            </div>
           </div>
-          <div class="reflection-box">
-            <strong>Reflection:</strong> Lab 4 introduced me to unidirectional data flow and shared state via <code>ViewModel</code> and <code>StateFlow</code>. Managing route arguments cleanly between screens allowed the app to behave like a complete real-world product.
+
+          <div class="screenshots-section">
+            <div class="screenshots-label">Screenshots (Click to enlarge)</div>
+            <div class="screenshots-grid">
+              <figure class="screenshot-item">
+                <img src="images/lab4-1.png" alt="Lab 4 Screenshot 1: Booking Screen" loading="lazy" />
+                <figcaption class="screenshot-caption">Lab 4 — Booking screen navigation</figcaption>
+              </figure>
+              <figure class="screenshot-item">
+                <img src="images/lab4-2.png" alt="Lab 4 Screenshot 2: Food Menu & Cart" loading="lazy" />
+                <figcaption class="screenshot-caption">Lab 4 — Shared ViewModel cart state</figcaption>
+              </figure>
+              <figure class="screenshot-item">
+                <img src="images/lab4-3.png" alt="Lab 4 Screenshot 3: Summary / Activity Screen" loading="lazy" />
+                <figcaption class="screenshot-caption">Lab 4 — Order summary &amp; route args</figcaption>
+              </figure>
+            </div>
           </div>
         </article>
 
         <!-- Lab 5 -->
         <article class="card">
-          <span class="card-tag">Lab 5 &bull; Room Database</span>
-          <h3>Local Persistence with Room</h3>
-          <p>Implemented offline data storage using Room Database, Entities, DAOs, and Kotlin Coroutines/Flow so user activities persist across app restarts.</p>
-          <div class="video-wrapper">
-            <iframe
-              src="https://www.youtube.com/embed/TzuQa1-ZDLU"
-              title="Lab 5 Room Database Demonstration by Nur Aliya Najwa (A212086)"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowfullscreen>
-            </iframe>
+          <div class="card-top">
+            <div class="card-info">
+              <span class="card-tag">Lab 5 &bull; Room Database</span>
+              <h3>Local Persistence with Room</h3>
+              <p>Implemented offline data storage using Room Database, Entities, DAOs, and Kotlin Coroutines/Flow so user activities persist across app restarts.</p>
+              <div class="reflection-box">
+                <strong>What I learned:</strong> In Lab 5, I mastered local database persistence with Room and resolved real-world Gradle/KSP configuration issues under AGP 9.0+. Observing real-time updates from SQLite using <code>Flow</code> was a major milestone in my Android development journey.
+              </div>
+            </div>
+            <div>
+              <div class="video-section-label">Video Screen Recording</div>
+              <div class="video-wrapper">
+                <iframe
+                  src="https://www.youtube.com/embed/TzuQa1-ZDLU"
+                  title="Lab 5 Room Database Demonstration by Nur Aliya Najwa (A212086)"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen>
+                </iframe>
+              </div>
+            </div>
           </div>
-          <div class="reflection-box">
-            <strong>Reflection:</strong> In Lab 5, I mastered local database persistence with Room and resolved real-world Gradle/KSP configuration issues under AGP 9.0+. Observing real-time updates from SQLite using <code>Flow</code> was a major milestone in my Android development journey.
+
+          <div class="screenshots-section">
+            <div class="screenshots-label">Screenshots (Click to enlarge)</div>
+            <div class="screenshots-grid">
+              <figure class="screenshot-item">
+                <img src="images/lab5-1.png" alt="Lab 5 Screenshot 1: Adding Record" loading="lazy" />
+                <figcaption class="screenshot-caption">Lab 5 — Saving data into Room DB</figcaption>
+              </figure>
+              <figure class="screenshot-item">
+                <img src="images/lab5-2.png" alt="Lab 5 Screenshot 2: Activity List" loading="lazy" />
+                <figcaption class="screenshot-caption">Lab 5 — Live list rendered via Flow</figcaption>
+              </figure>
+              <figure class="screenshot-item">
+                <img src="images/lab5-3.png" alt="Lab 5 Screenshot 3: Persisted After Restart" loading="lazy" />
+                <figcaption class="screenshot-caption">Lab 5 — Offline data persisted on restart</figcaption>
+              </figure>
+            </div>
           </div>
         </article>
+
       </div>
     </section>
 
@@ -531,50 +765,102 @@
       <h2 class="section-title">Capstone Projects</h2>
       <p class="section-subtitle">Major applications combining navigation, local storage, APIs, hardware sensors, and cloud services.</p>
 
-      <div class="grid-2">
+      <div class="showcase-list">
+
         <!-- Project 1 -->
         <article class="card">
-          <span class="card-tag">Project 1 &bull; Lab 4 + Working Features</span>
-          <h3>GrabKampus (Phase 1)</h3>
-          <p><strong>Problem Statement:</strong> University students often struggle to find affordable campus transport, food delivery, and flexible student services consolidated in a single accessible platform.</p>
-          <div class="video-wrapper">
-            <iframe
-              src="https://www.youtube.com/embed/HbMa5jlbml0"
-              title="Project 1 VSR Demonstration by Nur Aliya Najwa (A212086)"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowfullscreen>
-            </iframe>
+          <div class="card-top">
+            <div class="card-info">
+              <span class="card-tag">Project 1 &bull; Lab 4 + Working Features</span>
+              <h3>GrabKampus (Phase 1)</h3>
+              <p><strong>Problem Statement:</strong> University students often struggle to find affordable campus transport, food delivery, and flexible student services consolidated in a single accessible platform.</p>
+              <div class="reflection-box">
+                <strong>Lessons Learned:</strong> Building Project 1 strengthened my ability to connect multiple Compose screens smoothly with a shared ViewModel. I also learned how to validate user input in booking forms and manage shopping cart calculations accurately.
+              </div>
+              <div class="btn-group">
+                <a href="https://github.com/aliyanajwaa/GrabKampus-Project1" target="_blank" rel="noopener noreferrer" class="btn btn-primary">View on GitHub</a>
+                <a href="https://youtu.be/HbMa5jlbml0" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Project 1 VSR (YouTube)</a>
+              </div>
+            </div>
+            <div>
+              <div class="video-section-label">Video Screen Recording</div>
+              <div class="video-wrapper">
+                <iframe
+                  src="https://www.youtube.com/embed/HbMa5jlbml0"
+                  title="Project 1 VSR Demonstration by Nur Aliya Najwa (A212086)"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen>
+                </iframe>
+              </div>
+            </div>
           </div>
-          <div class="reflection-box">
-            <strong>Lessons Learned:</strong> Building Project 1 strengthened my ability to connect multiple Compose screens smoothly with a shared ViewModel. I also learned how to validate user input in booking forms and manage shopping cart calculations accurately.
-          </div>
-          <div class="btn-group">
-            <a href="https://github.com/aliyanajwaa/GrabKampus-Project1" target="_blank" rel="noopener noreferrer" class="btn btn-primary">View on GitHub</a>
-            <a href="https://youtu.be/HbMa5jlbml0" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Project 1 VSR (YouTube)</a>
+
+          <div class="screenshots-section">
+            <div class="screenshots-label">Screenshots (Click to enlarge)</div>
+            <div class="screenshots-grid">
+              <figure class="screenshot-item">
+                <img src="images/project1-1.png" alt="Project 1 Screenshot 1: Home Dashboard" loading="lazy" />
+                <figcaption class="screenshot-caption">Project 1 — GrabKampus Home dashboard</figcaption>
+              </figure>
+              <figure class="screenshot-item">
+                <img src="images/project1-2.png" alt="Project 1 Screenshot 2: Booking Form" loading="lazy" />
+                <figcaption class="screenshot-caption">Project 1 — Ride booking &amp; input validation</figcaption>
+              </figure>
+              <figure class="screenshot-item">
+                <img src="images/project1-3.png" alt="Project 1 Screenshot 3: Cart & Checkout" loading="lazy" />
+                <figcaption class="screenshot-caption">Project 1 — Food cart &amp; total calculation</figcaption>
+              </figure>
+            </div>
           </div>
         </article>
 
         <!-- Project 2 -->
         <article class="card">
-          <span class="card-tag">Project 2 &bull; Room + API + GPS + Cloud</span>
-          <h3>GrabKampus (Phase 2 — SDG 8 Edition)</h3>
-          <p><strong>Problem Statement:</strong> Students seeking decent work and side income need live remote job opportunities, a real-time campus gig board, offline activity tracking, and accurate pickup location detection.</p>
-          <div class="video-wrapper">
-            <iframe
-              src="https://www.youtube.com/embed/x_DVLc4Z6Mg"
-              title="GrabKampus Project 2 Video VSR"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowfullscreen>
-            </iframe>
+          <div class="card-top">
+            <div class="card-info">
+              <span class="card-tag">Project 2 &bull; Room + API + GPS + Cloud</span>
+              <h3>GrabKampus (Phase 2 — SDG 8 Edition)</h3>
+              <p><strong>Problem Statement:</strong> Students seeking decent work and side income need live remote job opportunities, a real-time campus gig board, offline activity tracking, and accurate pickup location detection.</p>
+              <div class="reflection-box">
+                <strong>Lessons Learned:</strong> Upgrading GrabKampus to Project 2 taught me how to integrate four core mobile technologies together: Room for offline persistence, Retrofit for live Remotive API jobs, Firebase Firestore for a real-time cloud gig board, and FusedLocationProviderClient for GPS detection. Debugging KSP and AGP 9.0+ compatibility also sharpened my practical troubleshooting skills.
+              </div>
+              <div class="btn-group">
+                <a href="https://github.com/aliyanajwaa/GrabKampus-Project2" target="_blank" rel="noopener noreferrer" class="btn btn-primary">View on GitHub</a>
+                <a href="https://www.youtube.com/watch?v=x_DVLc4Z6Mg" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Project 2 VSR (YouTube)</a>
+              </div>
+            </div>
+            <div>
+              <div class="video-section-label">Video Screen Recording</div>
+              <div class="video-wrapper">
+                <iframe
+                  src="https://www.youtube.com/embed/x_DVLc4Z6Mg"
+                  title="GrabKampus Project 2 Video VSR"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen>
+                </iframe>
+              </div>
+            </div>
           </div>
-          <div class="reflection-box">
-            <strong>Lessons Learned:</strong> Upgrading GrabKampus to Project 2 taught me how to integrate four core mobile technologies together: Room for offline persistence, Retrofit for live Remotive API jobs, Firebase Firestore for a real-time cloud gig board, and FusedLocationProviderClient for GPS detection. Debugging KSP and AGP 9.0+ compatibility also sharpened my practical troubleshooting skills.
-          </div>
-          <div class="btn-group">
-            <a href="https://github.com/aliyanajwaa/GrabKampus-Project2" target="_blank" rel="noopener noreferrer" class="btn btn-primary">View on GitHub</a>
-            <a href="https://www.youtube.com/watch?v=x_DVLc4Z6Mg" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Project 2 VSR (YouTube)</a>
+
+          <div class="screenshots-section">
+            <div class="screenshots-label">Screenshots (Click to enlarge)</div>
+            <div class="screenshots-grid">
+              <figure class="screenshot-item">
+                <img src="images/project2-1.png" alt="Project 2 Screenshot 1: Live Remote Jobs API" loading="lazy" />
+                <figcaption class="screenshot-caption">Project 2 — Live jobs via Remotive API</figcaption>
+              </figure>
+              <figure class="screenshot-item">
+                <img src="images/project2-2.png" alt="Project 2 Screenshot 2: Firebase Cloud Gig Board" loading="lazy" />
+                <figcaption class="screenshot-caption">Project 2 — Real-time Firestore gig board</figcaption>
+              </figure>
+              <figure class="screenshot-item">
+                <img src="images/project2-3.png" alt="Project 2 Screenshot 3: GPS Location & Room History" loading="lazy" />
+                <figcaption class="screenshot-caption">Project 2 — GPS detection &amp; offline tracking</figcaption>
+              </figure>
+            </div>
           </div>
         </article>
+
       </div>
     </section>
 
@@ -631,10 +917,39 @@
 
   <!-- Footer -->
   <footer>
-    <p><strong>Nur Aliya Najwa Bintu Sukri</strong> &bull; Matric No: A212086</p>
+    <p><strong>Nur Aliya Najwa Binti Sukri</strong> &bull; Matric No: A212086</p>
     <p>Bachelor of Computer Science (Software Technology) with Honours &bull; Universiti Kebangsaan Malaysia (UKM)</p>
     <p style="margin-top:0.4rem; color:#9CA3AF;">&copy; 2026 &bull; Mobile Programming (TK2323/TM2213) e-Portfolio</p>
   </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="Enlarged screenshot" />
+    <p class="lightbox-caption" id="lightbox-caption"></p>
+  </div>
+
+  <script>
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+
+    document.querySelectorAll('.screenshot-item img').forEach(img => {
+      img.addEventListener('click', () => {
+        lightboxImg.src = img.src;
+        lightboxCaption.textContent = img.nextElementSibling ? img.nextElementSibling.textContent : img.alt;
+        lightbox.classList.add('active');
+      });
+    });
+
+    function closeLightbox() {
+      lightbox.classList.remove('active');
+      lightboxImg.src = '';
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+  </script>
 
 </body>
 </html>
