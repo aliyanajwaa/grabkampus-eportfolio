@@ -138,10 +138,17 @@
       font-size: 0.96rem;
     }
 
+    /* Susun atur grid galeri */
     .gallery {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.25rem;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      align-items: start;
+    }
+
+    /* Untuk bahagian yang ada 2 gambar di atas + 1 gambar besar di bawah */
+    .gallery.two-plus-one {
+      grid-template-columns: repeat(2, 1fr);
     }
 
     figure {
@@ -159,22 +166,67 @@
       box-shadow: 0 8px 20px rgba(23, 59, 122, 0.1);
     }
 
+    /* Kecilkan sikit saiz gambar screenshot telefon */
     figure img {
       width: 100%;
-      height: auto;
+      max-height: 360px;
+      object-fit: contain;
+      margin: 0 auto;
       display: block;
       background-color: #111827;
-      object-fit: contain;
+    }
+
+    /* Gambar yang diletakkan di bahagian bawah dan sedikit lebih besar */
+    figure.featured-wide {
+      grid-column: 1 / -1;
+      max-width: 720px;
+      width: 100%;
+      margin: 0.5rem auto 0;
+    }
+
+    figure.featured-wide img {
+      max-height: 480px;
     }
 
     figcaption {
-      padding: 0.8rem 1rem;
-      font-size: 0.88rem;
+      padding: 0.75rem 1rem;
+      font-size: 0.86rem;
       color: var(--navy);
       font-weight: 600;
       border-top: 1px solid var(--border);
       background-color: var(--surface);
       margin-top: auto;
+      text-align: center;
+    }
+
+    /* Bahagian Video YouTube */
+    .video-container {
+      position: relative;
+      width: 100%;
+      max-width: 800px;
+      margin: 0 auto;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background-color: #000;
+    }
+
+    .video-container iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    @media (max-width: 768px) {
+      .gallery,
+      .gallery.two-plus-one {
+        grid-template-columns: 1fr;
+      }
     }
 
     footer {
@@ -209,6 +261,7 @@
     <a href="#lab5">Lab 5</a>
     <a href="#project1">Project 1</a>
     <a href="#project2">Project 2</a>
+    <a href="#demo-video">Video Demo</a>
   </nav>
 
   <main>
@@ -222,7 +275,7 @@
       <p class="section-desc">
         Built the static home screen layout for GrabKampus using <code>Column</code>, <code>Row</code>, <code>Box</code>, and reusable composables including the navy header, 8-item service grid, info cards, scrollable food cards, and bottom navigation bar.
       </p>
-      <div class="gallery">
+      <div class="gallery two-plus-one">
         <figure>
           <img src="images/LAB%201%20(1).png" alt="Lab 1 - Full GrabKampus home screen layout" />
           <figcaption>Lab 1 — Full GrabKampus home screen layout</figcaption>
@@ -231,7 +284,7 @@
           <img src="images/LAB%201%20(2).png" alt="Lab 1 - Scrolled view displaying reusable FoodCard composables" />
           <figcaption>Lab 1 — Scrolled view displaying reusable FoodCard composables</figcaption>
         </figure>
-        <figure>
+        <figure class="featured-wide">
           <img src="images/LAB%201%20(3).png" alt="Lab 1 - Declarative Jetpack Compose code for ServiceGrid" />
           <figcaption>Lab 1 — Declarative Jetpack Compose code for ServiceGrid</figcaption>
         </figure>
@@ -272,7 +325,7 @@
       <p class="section-desc">
         Replaced hard-coded colors with centralized Material 3 tokens defined in <code>Theme.kt</code> (<code>lightColorScheme</code>), applied <code>Card</code> elevation and typography hierarchy, and added expandable food cards using <code>animateContentSize()</code>.
       </p>
-      <div class="gallery">
+      <div class="gallery two-plus-one">
         <figure>
           <img src="images/LAB%203%20(1).png" alt="Lab 3 - Material 3 home screen" />
           <figcaption>Lab 3 — Home screen with Material 3 cards, elevation, and updated theme colors</figcaption>
@@ -281,7 +334,7 @@
           <img src="images/LAB%203%20(2).png" alt="Lab 3 - FoodCards composable" />
           <figcaption>Lab 3 — FoodCards() composable passing expandable details to each card</figcaption>
         </figure>
-        <figure>
+        <figure class="featured-wide">
           <img src="images/LAB%203%20(3).png" alt="Lab 3 - Theme.kt lightColorScheme" />
           <figcaption>Lab 3 — Centralized Material 3 lightColorScheme tokens defined in Theme.kt</figcaption>
         </figure>
@@ -322,7 +375,7 @@
       <p class="section-desc">
         Integrated Room Database to store recent search keywords locally, manage student account/wallet data, and verified saved records inside Android Studio's Database Inspector.
       </p>
-      <div class="gallery">
+      <div class="gallery two-plus-one">
         <figure>
           <img src="images/LAB%205%20(1).png" alt="Lab 5 - Recent searches" />
           <figcaption>Lab 5 — Live recent searches saved to Room Database</figcaption>
@@ -331,7 +384,7 @@
           <img src="images/LAB%205%20(2).png" alt="Lab 5 - Account and Wallet" />
           <figcaption>Lab 5 — Account &amp; Wallet screen showing persisted student profile</figcaption>
         </figure>
-        <figure>
+        <figure class="featured-wide">
           <img src="images/LAB%205%20(3).png" alt="Lab 5 - Database Inspector" />
           <figcaption>Lab 5 — SQLite search_history table verified in Database Inspector</figcaption>
         </figure>
@@ -372,7 +425,7 @@
       <p class="section-desc">
         Enhanced GrabKampus with live remote digital gigs fetched from the Remotive API, a real-time UKM Community Board powered by Cloud Firestore, and GPS location detection on the Book Delivery screen.
       </p>
-      <div class="gallery">
+      <div class="gallery two-plus-one">
         <figure>
           <img src="images/Project%202%20(1).png" alt="Project 2 - Remote Digital Gigs API" />
           <figcaption>Project 2 — Live Remote Digital Gigs fetched via Remotive API</figcaption>
@@ -381,10 +434,29 @@
           <img src="images/Project%202%20(2).png" alt="Project 2 - UKM Community Board" />
           <figcaption>Project 2 — Real-time UKM Community Board powered by Cloud Firestore</figcaption>
         </figure>
-        <figure>
+        <figure class="featured-wide">
           <img src="images/Project%202%20(3).png" alt="Project 2 - GPS Location" />
           <figcaption>Project 2 — Book Delivery screen with GPS location detection</figcaption>
         </figure>
+      </div>
+    </section>
+
+    <!-- YOUTUBE VIDEO DEMO -->
+    <section id="demo-video" class="section-card">
+      <div class="section-header">
+        <h2>App Video Demo (YouTube)</h2>
+        <span class="tag">Presentation</span>
+      </div>
+      <p class="section-desc">
+        Gantikan <code>VIDEO_ID_ANDA</code> dalam kod HTML di bawah dengan ID video YouTube anda (contoh: jika pautan ialah <code>youtube.com/watch?v=abc123</code>, masukkan <code>abc123</code>).
+      </p>
+      <div class="video-container">
+        <iframe
+          src="https://www.youtube.com/embed/VIDEO_ID_ANDA"
+          title="GrabKampus App Demo"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
       </div>
     </section>
 
